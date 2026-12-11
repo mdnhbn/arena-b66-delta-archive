@@ -21,9 +21,9 @@ export function authOptions(database=authPool()){
  return {appName:'CyberNest',baseURL,basePath:'/api/auth',secret:process.env.CYBERNEST_AUTH_SECRET,database,
   socialProviders:socialProviders(),trustedOrigins:[baseURL],emailAndPassword:{enabled:true,minPasswordLength:12,maxPasswordLength:128,requireEmailVerification:verification},
   ...(verification?{emailVerification:{sendVerificationEmail,sendOnSignUp:true,sendOnSignIn:true,autoSignInAfterVerification:false,expiresIn:3600}}:{}),
-  user:{modelName:'cybernest_user',changeEmail:{enabled:false}},session:{modelName:'cybernest_session',expiresIn:7*86400,updateAge:86400,cookieCache:{enabled:false}},
+  user:{modelName:'cybernest_user',changeEmail:{enabled:false},deleteUser:{enabled:true,beforeDelete:async(user)=>{const db=authPool();await db.query('DELETE FROM learning.activity_sessions WHERE user_id=$1',[user.id]);await db.query('DELETE FROM learning.staff_roles WHERE user_id=$1',[user.id]);await db.query("DELETE FROM learning.profiles WHERE identity_provider='better-auth' AND identity_subject=$1",[user.id]);}}},session:{modelName:'cybernest_session',expiresIn:7*86400,updateAge:86400,cookieCache:{enabled:false}},
   account:{modelName:'cybernest_account',encryptOAuthTokens:true,accountLinking:{enabled:true,disableImplicitLinking:true,allowDifferentEmails:false,trustedProviders:[]}},verification:{modelName:'cybernest_verification'},
-  advanced:{cookiePrefix:'cybernest',database:{generateId:'uuid'},defaultCookieAttributes:{httpOnly:true,sameSite:'lax'}},
+  advanced:{cookiePrefix:'cybernest',database:{generateId:'uuid'},defaultCookieAttributes:{httpOnly:true,sameSite:'lax',secure:true}},
   rateLimit:{enabled:true,storage:'database',modelName:'cybernest_rate_limit',window:60,max:60,customRules:{'/sign-in/email':{window:60,max:5},'/sign-up/email':{window:3600,max:5},'/get-session':false}},
   logger:{disabled:true}
  };
