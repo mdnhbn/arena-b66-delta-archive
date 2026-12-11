@@ -1339,7 +1339,7 @@ const pairs=[
   "সংরক্ষণ ও আপনার পছন্দ"
  ],
  [
-  "Accounts, course permissions, management records and consented history remain in the database across deployments. There is currently no scheduled automatic expiry and deletion for these records. You may ask the site owner to access, correct or delete your data; there is not yet a self-service account deletion button.",
+  "Accounts, course permissions, management records and consented history remain in the database across deployments. There is currently no scheduled automatic expiry and deletion for these records. You may ask the site owner to access or correct your data, or delete it yourself; you can delete your account and associated data yourself from the account menu (আমার শেখা → অ্যাকাউন্ট মুছে ফেলুন).",
   "অ্যাকাউন্ট, কোর্সের অনুমতি, পরিচালনার রেকর্ড ও সম্মতিতে সংগ্রহ করা ইতিহাস ডেটাবেসে থাকে এবং নতুন সাইট প্রকাশের পরও থাকে। বর্তমানে এসব রেকর্ডের স্বয়ংক্রিয় মেয়াদ শেষে মুছে দেওয়ার সময়সূচি নেই। আপনি প্রবেশ, সংশোধন বা মুছে দেওয়ার অনুরোধ সাইটের মালিককে জানাতে পারেন; সরাসরি অ্যাকাউন্ট মুছে ফেলার বোতাম এখনো নেই।"
  ],
  [
