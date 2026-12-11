@@ -11,7 +11,7 @@ import {withRequestActor} from '../_server/request-actor.mjs';
 const base={id:'class-2026-11-01',category:'recordings',recordingSerial:28,title:'Class',topicTitle:'Topic',text:'Information',noteText:'Notes'};
 const patchBase={id:base.id,title:base.title,topicTitle:base.topicTitle,text:base.text,noteText:base.noteText};
 const resources=[{id:'doc-a',category:'documents',title:'Document'},{id:'tool-b',category:'tools',title:'Tool'}];
-const draft={...base,id:'class-2026-11-08',recordingSerial:29,topic:'Topic',classDate:'2026-11-08',expectedVideoParts:2,dailymotionVideos:[]};
+const draft={...base,id:'class-2026-12-13',recordingSerial:37,topic:'Topic',classDate:'2026-12-13',expectedVideoParts:2,dailymotionVideos:[]};
 
 test('recording metadata is optional, bounded text and can be intentionally cleared',()=>{
  const metadata={topic:'  SSRF & OS Command Injection  ',duration:'  1:37:53  ',topicVerification:'  Verified class introduction.  '};
