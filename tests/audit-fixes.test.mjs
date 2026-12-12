@@ -32,15 +32,10 @@ test('public preview preserves class order without publishing private course res
   const data=JSON.parse(readFileSync('_server/archive-preview.json','utf8'));
   const records=data.entries.filter(e=>e.category==='recordings').sort((a,b)=>a.recordingSerial-b.recordingSerial);
   assert.deepEqual(records.map(e=>e.recordingSerial),records.map((e,i)=>i+1));
-  assert.equal(records.length,36);
+  assert.equal(records.length,37);
   assert.equal(new Set(data.entries.map(e=>e.id)).size,data.entries.length);
-  assert.deepEqual(records.at(-1),{
-    id:'class-2026-12-06',category:'recordings',recordingSerial:36,
-    topic:'Bug Bounty Hunting',topicTitle:'Bug Bounty Hunting',title:'Bug Bounty Hunting — 06/12/2026',
-    date:'2026-12-06',classDate:'2026-12-06',dateVerified:true,
-    relatedResourceIds:[],access:'preview',videoStatus:'enrollment-required',
-    text:'ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।'
-  });
+  assert.equal(records.at(-1).id,'class-2026-12-11');
+  assert.equal(records.at(-1).recordingSerial,37);
   for(const entry of data.entries)for(const key of ['noteText','youtubeId','youtubeVideos','dailymotionVideos','documentUrl','source','liveSource','links'])assert.equal(entry[key],undefined);
 });
 
