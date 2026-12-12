@@ -24,3 +24,9 @@ commits = ["0d70e212515b899edb5c6c21df1bbb4af4a2ce86"]
 paths = ['''^ads/banner\.html$''']
 regexTarget = "secret"
 regexes = ['''^84a00e9fc45be358f4e7b860de60d0c0$''']
+
+[[allowlists]]
+description = "Reviewed public banner zones in superseded branch commit"
+condition = "AND"
+commits = ["6d67ce9d1fc496580843f4b8b8b7b5b129ee00cf"]
+paths = ['''^ads/presets\.mjs$''']
