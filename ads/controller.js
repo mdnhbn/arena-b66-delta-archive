@@ -18,7 +18,7 @@
     toggle.type=close.type='button';close.setAttribute('aria-label','বিজ্ঞাপন বন্ধ করুন');
     frame.id='banner-'+id;frame.title='বিজ্ঞাপন';frame.width=width;frame.height=height;frame.style.width=width+'px';frame.style.height=height+'px';
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');frame.setAttribute('referrerpolicy','no-referrer');frame.setAttribute('allow',"autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'");toggle.setAttribute('aria-controls',frame.id);
-    controls.append(toggle,close);caption.append(label,controls);target.append(caption,frame);target.hidden=false;
+    controls.append(toggle,close);caption.append(label,controls);const placeholder=element('div','বিজ্ঞাপন · Ad — CyberNest','ad-placeholder');placeholder.style.cssText='display:grid;place-items:center;width:'+width+'px;height:'+height+'px;border:1px dashed currentColor;opacity:.75;font-size:13px';target.append(caption,placeholder,frame);frame.addEventListener('load',()=>{placeholder.hidden=true;});target.hidden=false;
     const item={target,frame,variant,observer:null,visible:false,loaded:false};mounted.set(id,item);
     const load=()=>{if(item.visible&&!frame.hidden&&!item.loaded){frame.src=origin+'/api/custom?'+new URLSearchParams({slot:id,variant});item.loaded=true;}};
     function expanded(value){toggle.setAttribute('aria-expanded',String(value));toggle.textContent=value?'ছোট করুন':'দেখুন';frame.hidden=!value;load();}
