@@ -3005,7 +3005,9 @@
       "date": "2026-11-15",
       "classDate": "2026-11-15",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class31-pending"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -3338,14 +3340,58 @@
       "id": "class-2026-12-11",
       "category": "recordings",
       "recordingSerial": 37,
-      "title": "ক্লাস রেকর্ড — 11/12/2026",
+      "topic": "SA Mubin: Sign Out",
+      "topicTitle": "SA Mubin: Sign Out",
+      "title": "SA Mubin: Sign Out — 11/12/2026",
       "date": "2026-12-11",
       "classDate": "2026-12-11",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class37-study",
+        "tools-class37-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class37-study",
+      "category": "documents",
+      "topic": "SA Mubin: Sign Out",
+      "title": "ক্লাস 37 — SA Mubin: Sign Out পাঠনোট",
+      "date": "2026-12-11",
+      "classDate": "2026-12-11",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-12-11",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class37-study",
+      "category": "tools",
+      "topic": "SA Mubin: Sign Out",
+      "title": "ক্লাস 37 — SA Mubin: Sign Out টুলস ও সেটআপ",
+      "date": "2026-12-11",
+      "classDate": "2026-12-11",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-12-11",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class31-pending",
+      "category": "documents",
+      "topic": "বিষয় নিশ্চিত হওয়া বাকি",
+      "title": "ক্লাস 31 — পাঠনোট (বিষয় নিশ্চিত হওয়া বাকি)",
+      "date": "2026-11-15",
+      "classDate": "2026-11-15",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-15",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
     }
   ],
   "syllabus": {
