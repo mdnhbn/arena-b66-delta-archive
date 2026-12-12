@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "title": "CyberNest",
   "entries": [
     {
@@ -2935,7 +2935,10 @@
       "classDate": "2026-10-30",
       "dateVerified": true,
       "duration": "2:09:23",
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class27-study",
+        "tools-class27-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -2950,7 +2953,10 @@
       "date": "2026-11-01",
       "classDate": "2026-11-01",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class28-study",
+        "tools-class28-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -2965,7 +2971,10 @@
       "date": "2026-11-08",
       "classDate": "2026-11-08",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class29-study",
+        "tools-class29-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -2980,7 +2989,10 @@
       "date": "2026-11-13",
       "classDate": "2026-11-13",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class30-study",
+        "tools-class30-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -3008,7 +3020,10 @@
       "date": "2026-11-20",
       "classDate": "2026-11-20",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class32-study",
+        "tools-class32-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -3023,7 +3038,10 @@
       "date": "2026-11-22",
       "classDate": "2026-11-22",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class33-study",
+        "tools-class33-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -3038,7 +3056,10 @@
       "date": "2026-11-27",
       "classDate": "2026-11-27",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class34-study",
+        "tools-class34-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -3053,7 +3074,10 @@
       "date": "2026-12-04",
       "classDate": "2026-12-04",
       "dateVerified": true,
-      "relatedResourceIds": [],
+      "relatedResourceIds": [
+        "notes-class35-study",
+        "tools-class35-study"
+      ],
       "access": "preview",
       "videoStatus": "enrollment-required",
       "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
@@ -3067,6 +3091,256 @@
       "title": "Bug Bounty Hunting — 06/12/2026",
       "date": "2026-12-06",
       "classDate": "2026-12-06",
+      "dateVerified": true,
+      "relatedResourceIds": [
+        "notes-class36-study",
+        "tools-class36-study"
+      ],
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "ক্লাসের বিষয়বস্তু দেখুন। সম্পূর্ণ ভিডিও, নোট ও ফাইল পেতে সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class27-study",
+      "category": "documents",
+      "topic": "Network Testing",
+      "title": "ক্লাস 27 — Network Testing পাঠনোট",
+      "date": "2026-10-30",
+      "classDate": "2026-10-30",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-10-30",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class27-study",
+      "category": "tools",
+      "topic": "Network Testing",
+      "title": "ক্লাস 27 — Network Testing টুলস ও সেটআপ",
+      "date": "2026-10-30",
+      "classDate": "2026-10-30",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-10-30",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class28-study",
+      "category": "documents",
+      "topic": "Malware Removal Live Project (Part 2)",
+      "title": "ক্লাস 28 — Malware Removal Live Project (Part 2) পাঠনোট",
+      "date": "2026-11-01",
+      "classDate": "2026-11-01",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-01",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class28-study",
+      "category": "tools",
+      "topic": "Malware Removal Live Project (Part 2)",
+      "title": "ক্লাস 28 — Malware Removal Live Project (Part 2) টুলস ও সেটআপ",
+      "date": "2026-11-01",
+      "classDate": "2026-11-01",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-01",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class29-study",
+      "category": "documents",
+      "topic": "System Hacking Part 1",
+      "title": "ক্লাস 29 — System Hacking Part 1 পাঠনোট",
+      "date": "2026-11-08",
+      "classDate": "2026-11-08",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-08",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class29-study",
+      "category": "tools",
+      "topic": "System Hacking Part 1",
+      "title": "ক্লাস 29 — System Hacking Part 1 টুলস ও সেটআপ",
+      "date": "2026-11-08",
+      "classDate": "2026-11-08",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-08",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class30-study",
+      "category": "documents",
+      "topic": "System Hacking Part 2",
+      "title": "ক্লাস 30 — System Hacking Part 2 পাঠনোট",
+      "date": "2026-11-13",
+      "classDate": "2026-11-13",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-13",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class30-study",
+      "category": "tools",
+      "topic": "System Hacking Part 2",
+      "title": "ক্লাস 30 — System Hacking Part 2 টুলস ও সেটআপ",
+      "date": "2026-11-13",
+      "classDate": "2026-11-13",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-13",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class32-study",
+      "category": "documents",
+      "topic": "Web Exploitation",
+      "title": "ক্লাস 32 — Web Exploitation পাঠনোট",
+      "date": "2026-11-20",
+      "classDate": "2026-11-20",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-20",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class32-study",
+      "category": "tools",
+      "topic": "Web Exploitation",
+      "title": "ক্লাস 32 — Web Exploitation টুলস ও সেটআপ",
+      "date": "2026-11-20",
+      "classDate": "2026-11-20",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-20",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class33-study",
+      "category": "documents",
+      "topic": "Freelancing",
+      "title": "ক্লাস 33 — Freelancing পাঠনোট",
+      "date": "2026-11-22",
+      "classDate": "2026-11-22",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-22",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class33-study",
+      "category": "tools",
+      "topic": "Freelancing",
+      "title": "ক্লাস 33 — Freelancing টুলস ও সেটআপ",
+      "date": "2026-11-22",
+      "classDate": "2026-11-22",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-22",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class34-study",
+      "category": "documents",
+      "topic": "Penetration Testing Depth ও Core Concept",
+      "title": "ক্লাস 34 — Penetration Testing Depth ও Core Concept পাঠনোট",
+      "date": "2026-11-27",
+      "classDate": "2026-11-27",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-27",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class34-study",
+      "category": "tools",
+      "topic": "Penetration Testing Depth ও Core Concept",
+      "title": "ক্লাস 34 — Penetration Testing Depth ও Core Concept টুলস ও সেটআপ",
+      "date": "2026-11-27",
+      "classDate": "2026-11-27",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-11-27",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class35-study",
+      "category": "documents",
+      "topic": "ReconFTW",
+      "title": "ক্লাস 35 — ReconFTW পাঠনোট",
+      "date": "2026-12-04",
+      "classDate": "2026-12-04",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-12-04",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class35-study",
+      "category": "tools",
+      "topic": "ReconFTW",
+      "title": "ক্লাস 35 — ReconFTW টুলস ও সেটআপ",
+      "date": "2026-12-04",
+      "classDate": "2026-12-04",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-12-04",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "notes-class36-study",
+      "category": "documents",
+      "topic": "Bug Bounty Hunting",
+      "title": "ক্লাস 36 — Bug Bounty Hunting পাঠনোট",
+      "date": "2026-12-06",
+      "classDate": "2026-12-06",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-12-06",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "tools-class36-study",
+      "category": "tools",
+      "topic": "Bug Bounty Hunting",
+      "title": "ক্লাস 36 — Bug Bounty Hunting টুলস ও সেটআপ",
+      "date": "2026-12-06",
+      "classDate": "2026-12-06",
+      "dateVerified": true,
+      "relatedRecordingId": "class-2026-12-06",
+      "access": "preview",
+      "videoStatus": "enrollment-required",
+      "text": "কোর্সের প্রিভিউ। সম্পূর্ণ ভিডিও, নোট ও ফাইলের জন্য সাইন ইন এবং কোর্সে ভর্তির অনুমতি প্রয়োজন।"
+    },
+    {
+      "id": "class-2026-12-11",
+      "category": "recordings",
+      "recordingSerial": 37,
+      "title": "ক্লাস রেকর্ড — 11/12/2026",
+      "date": "2026-12-11",
+      "classDate": "2026-12-11",
       "dateVerified": true,
       "relatedResourceIds": [],
       "access": "preview",
