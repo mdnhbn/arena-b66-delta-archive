@@ -43,3 +43,23 @@ test('hero button inline style and transparent ad iframe over house fallback',()
  const custom=readFileSync(new URL('../ads/api/custom.js',import.meta.url),'utf8');
  assert.match(custom,/background:transparent/);
 });
+test('vault ad iframe hidden until fill confirmed, house fallback on no-fill',()=>{
+ const portal=readFileSync(new URL('../vault/portal-controls.js',import.meta.url),'utf8');
+ assert.match(portal,/frame\.style\.opacity='0'/);
+ assert.match(portal,/frame\.style\.visibility='hidden'/);
+ assert.match(portal,/frame\.style\.pointerEvents='none'/);
+ assert.match(portal,/event\.origin!=='https:\/\/arena-b66-delta-ads\.vercel\.app'/);
+ assert.match(portal,/event\.source!==frame\.contentWindow/);
+ assert.match(portal,/cybernest-ad-fill/);
+ assert.match(portal,/house\.style\.visibility=filled\?'hidden':'visible'/);
+ const custom=readFileSync(new URL('../ads/api/custom.js',import.meta.url),'utf8');
+ assert.match(custom,/cybernest-ad-fill/);
+ assert.match(custom,/MutationObserver/);
+ assert.match(custom,/send\(false\)/);
+ const readable=readFileSync(new URL('../vault/readable.css',import.meta.url),'utf8');
+ assert.match(readable,/\.vault-ad-frame\{opacity:0;visibility:hidden;pointer-events:none\}/);
+ assert.match(readable,/\.vault-ad-frame\[data-fill="true"\]\{opacity:1;visibility:visible;pointer-events:auto\}/);
+ const controller=readFileSync(new URL('../ads/controller.js',import.meta.url),'utf8');
+ assert.match(controller,/cybernest-ad-fill/);
+ assert.match(controller,/frame\.style\.pointerEvents='none'/);
+});
