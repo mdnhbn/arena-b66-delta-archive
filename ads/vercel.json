@@ -29,6 +29,15 @@
           "value": "sandbox allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox; default-src https: data: blob:; script-src https: 'unsafe-inline'; worker-src 'none'; style-src https: 'unsafe-inline'; img-src https: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://arena-b66-delta-archive.vercel.app https://delta-secret-courses.vercel.app https://cybernest-learn.vercel.app https://cybernest-vault.vercel.app; upgrade-insecure-requests"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
     }
   ]
 }
