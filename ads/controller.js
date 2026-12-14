@@ -1,6 +1,6 @@
 // Three isolated banner positions shared by all public archive routes.
 (()=>{
-  const ids=['rail','middle','footer'],origin='https://arena-b66-delta-ads.vercel.app';let settings=null,operationsEnabled=true;const mounted=new Map();
+  const ids=['middle','footer'],origin='https://arena-b66-delta-ads.vercel.app';let settings=null,operationsEnabled=true;const mounted=new Map();
   const element=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;};
   function dispose(id){const item=mounted.get(id);if(!item)return;clearTimeout(item.timer);item.observer?.disconnect();item.frame.removeAttribute('src');item.target.replaceChildren();item.target.hidden=true;mounted.delete(id);}
   function mount(target,id){
@@ -14,11 +14,11 @@
     const width=id==='rail'?160:mobile?320:728,height=id==='rail'?600:mobile?50:90;
     if(id!=='rail'&&space<width+2){hide();return;}
     if(previous?.target===target&&previous.variant===variant)return;dispose(id);target.hidden=false;
-    const caption=element('div',null,'sponsor-caption'),label=element('span','বিজ্ঞাপন','ad-label'),controls=element('div',null,'ad-controls'),toggle=element('button','ছোট করুন','ad-toggle'),close=element('button','×','ad-close'),frame=element('iframe',null,'ad-banner');
+    const caption=element('div',null,'sponsor-caption'),label=element('span','ADVERTISEMENT · SPONSORED','ad-label'),controls=element('div',null,'ad-controls'),toggle=element('button','ছোট করুন','ad-toggle'),close=element('button','×','ad-close'),frame=element('iframe',null,'ad-banner');
     toggle.type=close.type='button';close.setAttribute('aria-label','বিজ্ঞাপন বন্ধ করুন');
     frame.id='banner-'+id;frame.title='বিজ্ঞাপন';frame.width=width;frame.height=height;frame.style.width=width+'px';frame.style.height=height+'px';
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');frame.setAttribute('referrerpolicy','no-referrer');frame.setAttribute('allow',"autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'");toggle.setAttribute('aria-controls',frame.id);
-    controls.append(toggle,close);caption.append(label,controls);target.append(caption,frame);target.hidden=false;
+    controls.append(toggle,close);caption.append(label,controls);const house=element('div',null,'ad-house'),ht=element('strong','Arena Web Security classes'),hd=element('span','Watch the CEHF class archive with notes under every video.');house.append(ht,hd);const wrap=element('div',null,'ad-frame-wrap');wrap.append(house,frame);target.append(caption,wrap);target.hidden=false;
     const item={target,frame,variant,observer:null,visible:false,loaded:false,rotation:0,timer:null};mounted.set(id,item);
     const rotate=()=>{if(document.visibilityState==='visible'&&item.visible&&!frame.hidden&&item.loaded){item.rotation++;frame.dataset.rotation=String(item.rotation);frame.src=origin+'/api/custom?'+new URLSearchParams({slot:id,variant,r:item.rotation});}item.timer=setTimeout(rotate,300000);};const load=()=>{if(item.visible&&!frame.hidden&&!item.loaded){frame.src=origin+'/api/custom?'+new URLSearchParams({slot:id,variant,r:0});item.loaded=true;clearTimeout(item.timer);item.timer=setTimeout(rotate,300000+(id==='middle'?20000:id==='footer'?40000:0));}};
     function expanded(value){toggle.setAttribute('aria-expanded',String(value));toggle.textContent=value?'ছোট করুন':'দেখুন';frame.hidden=!value;load();}
