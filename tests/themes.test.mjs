@@ -34,3 +34,12 @@ test('button contrast, vault house fallback and cache-busting present',()=>{
  assert.match(build,/createHash\('sha256'\)/);
  assert.match(build,/\?v='/);
 });
+test('hero button inline style and transparent ad iframe over house fallback',()=>{
+ const catalog=readFileSync(new URL('../catalog.js',import.meta.url),'utf8');
+ assert.match(catalog,/browse\.style\.cssText='background:#0b6b4f;color:#fff/);
+ const portal=readFileSync(new URL('../vault/portal-controls.js',import.meta.url),'utf8');
+ assert.match(portal,/frame\.style\.background='transparent'/);
+ assert.match(portal,/house\.style\.cssText=/);
+ const custom=readFileSync(new URL('../ads/api/custom.js',import.meta.url),'utf8');
+ assert.match(custom,/background:transparent/);
+});

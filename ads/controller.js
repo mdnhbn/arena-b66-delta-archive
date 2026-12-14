@@ -16,7 +16,7 @@
     if(previous?.target===target&&previous.variant===variant)return;dispose(id);target.hidden=false;
     const caption=element('div',null,'sponsor-caption'),label=element('span','ADVERTISEMENT · SPONSORED','ad-label'),controls=element('div',null,'ad-controls'),toggle=element('button','ছোট করুন','ad-toggle'),close=element('button','×','ad-close'),frame=element('iframe',null,'ad-banner');
     toggle.type=close.type='button';close.setAttribute('aria-label','বিজ্ঞাপন বন্ধ করুন');
-    frame.id='banner-'+id;frame.title='বিজ্ঞাপন';frame.width=width;frame.height=height;frame.style.width=width+'px';frame.style.height=height+'px';
+    frame.id='banner-'+id;frame.title='বিজ্ঞাপন';frame.width=width;frame.height=height;frame.style.width=width+'px';frame.style.height=height+'px';frame.style.background='transparent';frame.setAttribute('allowtransparency','true');
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');frame.setAttribute('allow',"autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'");toggle.setAttribute('aria-controls',frame.id);
     controls.append(toggle,close);caption.append(label,controls);const house=element('div',null,'ad-house'),ht=element('strong','Arena Web Security classes'),hd=element('span','Watch the CEHF class archive with notes under every video.');house.append(ht,hd);const wrap=element('div',null,'ad-frame-wrap');wrap.append(house,frame);target.append(caption,wrap);target.hidden=false;
     const item={target,frame,variant,observer:null,visible:false,loaded:false,rotation:0,timer:null};mounted.set(id,item);
