@@ -99,3 +99,13 @@ footer p{font:13px/1.6 var(--sans);color:#a9c2b1}
 :root[data-theme="light"] .vault-library .course-card{background:#fff;border:1px solid #dce6df}
 .vault-library .vault-ad-caption{font-size:13px}
 .vault-library .vault-ad-actions button{font-size:13px;min-height:34px}
+
+/* Vault house fallback behind ad iframe (visible on no-fill/blocker) */
+.vault-ad-frame-wrap{position:relative;margin:8px auto;max-width:100%}
+.vault-ad-house{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;pointer-events:none;padding:6px;color:#40584a}
+.vault-ad-house strong{font-size:20px;color:#102218}
+.vault-ad-house span{font-size:14px}
+.vault-ad-frame{position:relative;z-index:1;background:transparent;border:0;max-width:100%}
+:root[data-theme="dark"] .vault-ad-house{color:#c8d8cd}
+:root[data-theme="dark"] .vault-ad-house strong{color:#fff}
+@media(max-width:760px){.vault-ad-house strong{font-size:16px}.vault-ad-house span{font-size:12px}}

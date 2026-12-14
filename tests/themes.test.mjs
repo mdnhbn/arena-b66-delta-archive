@@ -23,3 +23,14 @@ test('themes.css linked last, copied by build, homepage sections present',()=>{
  for(const id of ['about-home','services-home','courses-home','home-hero','continue-card']) assert.ok(catalog.includes(id),id);
  assert.match(css,/\.home-hero\{/);
 });
+test('button contrast, vault house fallback and cache-busting present',()=>{
+ assert.match(css,/\.home-actions \.button\.primary\{background:#0b6b4f;color:#fff/);
+ assert.match(css,/\.home-actions \.button:not\(\.primary\)\{background:var\(--surface\);color:var\(--text\)/);
+ const portal=readFileSync(new URL('../vault/portal-controls.js',import.meta.url),'utf8');
+ assert.match(portal,/vault-ad-house/);
+ assert.match(portal,/Arena Web Security classes/);
+ const readable=readFileSync(new URL('../vault/readable.css',import.meta.url),'utf8');
+ assert.match(readable,/\.vault-ad-frame-wrap\{/);
+ assert.match(build,/createHash\('sha256'\)/);
+ assert.match(build,/\?v='/);
+});

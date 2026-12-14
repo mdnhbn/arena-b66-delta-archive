@@ -13,5 +13,21 @@ await copyFile('scripts/og-image.b64.txt',path.join(output,'.og.b64'));const{rea
 await mkdir(path.join(output,'vault'),{recursive:true});
 for(const file of ['index.html','app.js','course-player.css','course-player.js','icon.svg','learning-library.css','learning-library.js','library-theme.js','portal-controls.js','readable.css','style.css'])await copyFile(path.join('vault',file),path.join(output,'vault',file));
 await mkdir(path.join(output,'ads'),{recursive:true});await copyFile('ads/controller.js',path.join(output,'ads/controller.js'));
+// Cache-bust local CSS/JS references with a content hash so browsers never
+// keep stale styles/scripts after a deploy (preview vs live mismatch).
+const {createHash}=await import('node:crypto');
+for(const rel of ['index.html','vault/index.html','privacy.html']){
+ const file=path.join(output,rel); if(!existsSync(file))continue;
+ let html=await readFile(file,'utf8');
+ const refs=[...html.matchAll(/(?:href|src)="([^"]+\.(?:css|js))"/g)].map(m=>m[1]);
+ for(const ref of new Set(refs)){
+  if(/^(?:https?:)?\/\//.test(ref))continue;
+  const asset=ref.startsWith('/')?path.join(output,ref.slice(1)):path.join(path.dirname(file),ref);
+  if(!existsSync(asset))continue;
+  const hash=createHash('sha256').update(await readFile(asset)).digest('hex').slice(0,10);
+  html=html.split('"'+ref+'"').join('"'+ref+'?v='+hash+'"');
+ }
+ await writeFile(file,html);
+}
 await assertSafePublicTree(output);
 console.log('Built previews and shared account UI. Full data, course files and server code are excluded from static output.');
