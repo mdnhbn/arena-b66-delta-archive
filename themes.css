@@ -157,3 +157,7 @@ html[data-theme="dark"] .home-actions .button.primary{background:#22c38e;color:#
 .placement-ad .sponsor-caption{font-size:13px;color:var(--text)}
 .placement-ad .ad-toggle,.placement-ad .ad-close{font-size:13px;min-height:34px;color:var(--text);border:1px solid var(--muted);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer}
 .ad-house{color:var(--text)}
+
+/* Hide ad iframe until creative fill is confirmed; house fallback shows on no-fill */
+.placement-ad .ad-banner{opacity:0;visibility:hidden;pointer-events:none}
+.placement-ad .ad-banner[data-fill="true"]{opacity:1;visibility:visible;pointer-events:auto}

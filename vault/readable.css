@@ -109,3 +109,7 @@ footer p{font:13px/1.6 var(--sans);color:#a9c2b1}
 :root[data-theme="dark"] .vault-ad-house{color:#c8d8cd}
 :root[data-theme="dark"] .vault-ad-house strong{color:#fff}
 @media(max-width:760px){.vault-ad-house strong{font-size:16px}.vault-ad-house span{font-size:12px}}
+
+/* Hide ad iframe until creative fill is confirmed; house fallback shows on no-fill */
+.vault-ad-frame{opacity:0;visibility:hidden;pointer-events:none}
+.vault-ad-frame[data-fill="true"]{opacity:1;visibility:visible;pointer-events:auto}
