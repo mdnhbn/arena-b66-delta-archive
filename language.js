@@ -1945,7 +1945,7 @@ function dynamicEnglish(source){
  for(const [en,bn]of fragments)value=value.split(bn).join(en);
  value=value.replace(/(\d+)টি /g,'$1 ').replace(/(\d+)টি$/g,'$1');
  value=value.replace(/^(\d+) (পোস্ট ও রিসোর্স|ফলাফল|সহায়ক ভিডিও|উদাহরণ|ক্লাস|পোস্ট)$/u,(_,n,word)=>n+' '+({'পোস্ট ও রিসোর্স':'posts & resources','ফলাফল':'results','সহায়ক ভিডিও':'supporting videos','উদাহরণ':'examples','ক্লাস':'classes','পোস্ট':'posts'}[word]));
- for(const [en,bn]of datePairs)value=value.split(bn).join(en).split(bn.replaceAll('য়','য়')).join(en);
+ for(const [en,bn]of datePairs)for(const form of [bn,bn.replaceAll('য়','য়')])value=value.replace(new RegExp('(?<![\u0980-\u09FF])'+form.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0980-\u09FF])','g'),en);
  return value;
 }
 function dynamicBengali(source){

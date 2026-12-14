@@ -7,6 +7,6 @@ export async function GET(request){
     if(!response.ok)throw new Error('Unavailable');
     const expected=slot==='rail'?'160x600':variant==='mobile'?'320x50':'728x90',data=await response.json();
     if(typeof data.code!=='string'||data.code.length>20000||data.format!==expected)throw new Error('Invalid banner');
-    return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>বিজ্ঞাপন</title><style>html,body{margin:0;padding:0;width:100%;height:100%}body{display:grid;place-items:center}</style></head><body>'+data.code+'</body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex,nofollow','Referrer-Policy':'no-referrer'}});
+    return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>বিজ্ঞাপন</title><style>html,body{margin:0;padding:0;width:100%;height:100%}body{display:grid;place-items:center}</style></head><body>'+data.code+'</body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex,nofollow','Referrer-Policy':'strict-origin-when-cross-origin'}});
   }catch{return new Response(null,{status:503});}
 }
