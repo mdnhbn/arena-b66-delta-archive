@@ -1,25 +1,8 @@
-/* CyberNest themes — six user-selectable themes (A–F).
-   Loaded last so theme variables win over style/modern/academy sheets.
-   Only presentation changes here; auth, protected video and Studio are untouched. */
-
-/* A · Clean Light */
-html[data-theme="clean"]{color-scheme:light;--bg:#f7f8fa;--surface:#ffffff;--surface-2:#f1f4f8;--line:#e3e7ee;--muted:#5b6b7c;--text:#131c26;--accent:#2563eb;--teal:#0f766e;--amber:#b45309;--sidebar:#ffffff;--on-accent:#ffffff;--radius:12px;--theme-font:system-ui,'Nirmala UI',sans-serif}
-html[data-theme="clean"] body{--learning-accent:#2563eb}
-/* B · Dark Terminal */
-html[data-theme="terminal"]{color-scheme:dark;--bg:#050807;--surface:#0a0f0c;--surface-2:#101711;--line:#1f3527;--muted:#93b29c;--text:#d9f6df;--accent:#4ade80;--teal:#34d399;--amber:#fbbf24;--sidebar:#070b08;--on-accent:#04150a;--radius:4px;--theme-font:ui-monospace,'Cascadia Mono',Consolas,'Nirmala UI',monospace}
-html[data-theme="terminal"] body{--learning-accent:#4ade80}
-/* C · Modern Color */
-html[data-theme="modern"]{color-scheme:light;--bg:#f5f6fb;--surface:#ffffff;--surface-2:#eef0fa;--line:#dde1f2;--muted:#5d6480;--text:#1b1e33;--accent:#7c3aed;--teal:#ea580c;--amber:#d97706;--sidebar:#1e1b4b;--on-accent:#ffffff;--radius:16px;--theme-font:system-ui,'Nirmala UI',sans-serif}
-html[data-theme="modern"] body{--learning-accent:#7c3aed}
-/* D · GitHub Dark */
-html[data-theme="github"]{color-scheme:dark;--bg:#0d1117;--surface:#161b22;--surface-2:#1c2128;--line:#30363d;--muted:#8b949e;--text:#e6edf3;--accent:#2f81f7;--teal:#3fb950;--amber:#d29922;--sidebar:#010409;--on-accent:#ffffff;--radius:8px;--theme-font:system-ui,'Nirmala UI',sans-serif}
-html[data-theme="github"] body{--learning-accent:#2f81f7}
-/* E · Warm Paper */
-html[data-theme="paper"]{color-scheme:light;--bg:#f6efe0;--surface:#fffaf0;--surface-2:#f1e6cf;--line:#e0d0ac;--muted:#77664e;--text:#3d3226;--accent:#9a5b13;--teal:#5f7161;--amber:#b45309;--sidebar:#fbf4e2;--on-accent:#fffaf0;--radius:10px;--theme-font:Georgia,'Nirmala UI',serif}
-html[data-theme="paper"] body{--learning-accent:#9a5b13}
-/* F · Cyberpunk */
-html[data-theme="cyberpunk"]{color-scheme:dark;--bg:#12081f;--surface:#1b0f2e;--surface-2:#24143d;--line:#3d2766;--muted:#b3a1d8;--text:#f2ebff;--accent:#22d3ee;--teal:#e879f9;--amber:#facc15;--sidebar:#0d0518;--on-accent:#06202a;--radius:14px;--theme-font:system-ui,'Nirmala UI',sans-serif}
-html[data-theme="cyberpunk"] body{--learning-accent:#22d3ee}
+/* CyberNest theme — Light / Dark only (modern learning-site design).
+   Loaded last so theme variables win. Presentation only. */
+html[data-theme="light"]{color-scheme:light;--bg:#f7f8fa;--surface:#ffffff;--surface-2:#eef2f7;--line:#dfe6ef;--muted:#54657a;--text:#122033;--accent:#0f766e;--teal:#0f766e;--amber:#b45309;--sidebar:#ffffff;--on-accent:#ffffff;--radius:14px;--theme-font:system-ui,'Nirmala UI',sans-serif;--a-bg:#f7f8fa;--a-paper:#fff;--a-ink:#122033;--a-muted:#54657a;--a-line:#dfe6ef;--a-accent:#0f766e;--a-soft:#e0f2f1}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--surface:#111a2b;--surface-2:#16233a;--line:#24344d;--muted:#9db0c7;--text:#e8f0fa;--accent:#2dd4bf;--teal:#2dd4bf;--amber:#fbbf24;--sidebar:#0d1626;--on-accent:#04211d;--radius:14px;--theme-font:system-ui,'Nirmala UI',sans-serif;--a-bg:#0b1220;--a-paper:#111a2b;--a-ink:#e8f0fa;--a-muted:#9db0c7;--a-line:#24344d;--a-accent:#2dd4bf;--a-soft:#12312e}
+html[data-theme="light"] body,html[data-theme="dark"] body{--learning-accent:var(--accent)}
 
 /* Shared theme application */
 html[data-theme] body{background:var(--bg);background-image:none;color:var(--text);font-family:var(--theme-font)}
@@ -56,24 +39,10 @@ html[data-theme] .floating-chip{background:var(--surface);color:var(--text);bord
 html[data-theme] .cyber-lab,html[data-theme] .lab-screen{background:var(--surface-2);border-color:var(--line);color:var(--text)}
 html[data-theme] a:focus-visible,html[data-theme] button:focus-visible,html[data-theme] select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* Modern Color: indigo sidebar needs light text */
-html[data-theme="modern"] .sidebar{color:#e6e4ff}
-html[data-theme="modern"] .sidebar nav a{color:#b9b4e8}
-html[data-theme="modern"] .sidebar nav a:hover{background:#2a2666;color:#fff}
-html[data-theme="modern"] .sidebar nav a.active{background:#3730a3;color:#fff}
-html[data-theme="modern"] .sidebar .nav-label,html[data-theme="modern"] .sidebar .batch-card small{color:#9d97d6}
-html[data-theme="modern"] .sidebar .batch-card{background:#252159;border-color:#3730a3;color:#e6e4ff}
-html[data-theme="modern"] .sidebar .theme-picker-label{color:#9d97d6}
 
 /* Dark Terminal character */
-html[data-theme="terminal"] .panel,html[data-theme="terminal"] .class-row,html[data-theme="terminal"] .stat,html[data-theme="terminal"] .hero,html[data-theme="terminal"] .catalog-card{border-style:dashed}
-html[data-theme="terminal"] h1,html[data-theme="terminal"] h2,html[data-theme="terminal"] h3{letter-spacing:0}
 /* Warm Paper character */
-html[data-theme="paper"] h1,html[data-theme="paper"] h2,html[data-theme="paper"] h3{font-family:Georgia,'Nirmala UI',serif;font-weight:600}
 /* Cyberpunk character (subtle) */
-html[data-theme="cyberpunk"] .brand-mark{box-shadow:0 0 14px #22d3ee55}
-html[data-theme="cyberpunk"] .button.primary{box-shadow:0 0 16px #22d3ee33}
-html[data-theme="cyberpunk"] .hero{border-color:#4c2f80}
 
 /* Theme picker */
 .theme-picker{display:flex;align-items:center;gap:8px}
@@ -104,11 +73,8 @@ html[data-theme="cyberpunk"] .hero{border-color:#4c2f80}
 /* Academy layer variables follow the active theme */
 html[data-theme]{--a-paper:var(--surface);--a-ink:var(--text);--a-muted:var(--muted);--a-line:var(--line);--a-accent:var(--accent);--a-soft:color-mix(in srgb,var(--accent) 13%,var(--surface))}
 html[data-theme] .delta-library .sidebar,html[data-theme] .vault-library .sidebar{background:var(--sidebar);color:var(--text)}
-html[data-theme="modern"] .delta-library .sidebar{color:#e6e4ff}
 html[data-theme] .sidebar a{color:var(--muted)!important}
 html[data-theme] .sidebar a.active,html[data-theme] .sidebar a[aria-current]{background:color-mix(in srgb,var(--accent) 14%,var(--surface))!important;color:var(--accent)!important}
-html[data-theme="modern"] .sidebar a{color:#b9b4e8!important}
-html[data-theme="modern"] .sidebar a.active{background:#3730a3!important;color:#fff!important}
 html[data-theme] .sidebar h2,html[data-theme] .sidebar h3,html[data-theme] .sidebar label{color:inherit}
 html[data-theme] .academy-brand{color:var(--text)}
 html[data-theme] .academy-brand>span{background:var(--accent);color:var(--on-accent)}
@@ -118,11 +84,19 @@ html[data-theme] .catalog-cover{background:color-mix(in srgb,var(--accent) 16%,v
 html[data-theme] .catalog-cover[data-topic="ai"],html[data-theme] .catalog-cover[data-topic="youtube"]{background:color-mix(in srgb,var(--teal) 16%,var(--surface));color:var(--text)}
 html[data-theme] .cover-type{background:var(--surface);color:var(--muted)}
 html[data-theme] .delta-library .panel,html[data-theme] .delta-library .class-row,html[data-theme] .delta-library .resource-card,html[data-theme] .delta-library .stat,html[data-theme] .delta-library .topic-card{background:var(--surface);color:var(--text);border-color:var(--line)}
-html[data-theme="clean"]{--a-bg:#f7f8fa;--a-paper:#fff;--a-ink:#131c26;--a-muted:#5b6b7c;--a-line:#e3e7ee;--a-accent:#2563eb;--a-soft:#e8effd}
-html[data-theme="terminal"]{--a-bg:#050807;--a-paper:#0a0f0c;--a-ink:#d9f6df;--a-muted:#93b29c;--a-line:#1f3527;--a-accent:#4ade80;--a-soft:#12241a}
-html[data-theme="modern"]{--a-bg:#f5f6fb;--a-paper:#fff;--a-ink:#1b1e33;--a-muted:#5d6480;--a-line:#dde1f2;--a-accent:#7c3aed;--a-soft:#efe9fd}
-html[data-theme="github"]{--a-bg:#0d1117;--a-paper:#161b22;--a-ink:#e6edf3;--a-muted:#8b949e;--a-line:#30363d;--a-accent:#2f81f7;--a-soft:#16283f}
-html[data-theme="paper"]{--a-bg:#f6efe0;--a-paper:#fffaf0;--a-ink:#3d3226;--a-muted:#77664e;--a-line:#e0d0ac;--a-accent:#9a5b13;--a-soft:#f3e7cb}
-html[data-theme="cyberpunk"]{--a-bg:#12081f;--a-paper:#1b0f2e;--a-ink:#f2ebff;--a-muted:#b3a1d8;--a-line:#3d2766;--a-accent:#22d3ee;--a-soft:#2a1850}
 html[data-theme] body.delta-library,html[data-theme] body.vault-library{background:var(--a-bg);color:var(--a-ink);font-family:var(--theme-font)}
 html[data-theme] .delta-library .topbar{background:var(--a-paper);color:var(--a-ink);border-bottom-color:var(--a-line)}
+
+/* Homepage (approved redesign): hero, about, services, courses */
+.home-hero{padding:44px 28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface) 60%);margin-bottom:22px}
+.home-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:8px 0 12px}
+.home-hero p{color:var(--muted);max-width:680px;font-size:17px;line-height:1.6}
+.home-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.home-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 22px}
+.home-section{margin:28px 0}
+.home-section>h2{font-size:26px;margin:0 0 6px}
+.home-section>.muted{margin:0 0 16px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.home-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.home-card h3{margin:0 0 8px}.home-card p{color:var(--muted);line-height:1.55;margin:0}
+@media(max-width:760px){.home-hero{padding:28px 18px}}

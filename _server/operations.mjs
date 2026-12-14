@@ -1,11 +1,11 @@
 import {authPool} from './learning-auth.mjs';
-export const FEATURES=Object.freeze(['site','catalog','videos','resources','enrollment','registration','ads','checkout']);
+export const FEATURES=Object.freeze(['site','catalog','videos','resources','enrollment','registration','ads','checkout','arenaFree']);
 export const DEFAULT_OPERATIONS=Object.freeze({title:'CyberNest',announcement:'',message:'এই অংশে সাময়িক রক্ষণাবেক্ষণ চলছে। একটু পরে আবার চেষ্টা করুন।',enabled:Object.fromEntries(FEATURES.map(k=>[k,k!=='checkout']))});
 export function cleanOperations(input){
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['title','announcement','message','enabled'].includes(k)))throw Error('Invalid settings');
  const out={};for(const [k,max]of [['title',80],['announcement',300],['message',400]]){if(typeof input[k]!=='string'||input[k].length>max)throw Error('Invalid text');out[k]=input[k].trim();}if(!out.title||!out.message)throw Error('Missing text');
- if(!input.enabled||Object.keys(input.enabled).length!==FEATURES.length||FEATURES.some(k=>typeof input.enabled[k]!=='boolean'))throw Error('Invalid switches');
- out.enabled=Object.fromEntries(FEATURES.map(k=>[k,input.enabled[k]]));
+ if(!input.enabled||Object.keys(input.enabled).some(k=>!FEATURES.includes(k))||FEATURES.filter(k=>k!=='arenaFree').some(k=>typeof input.enabled[k]!=='boolean')||(input.enabled.arenaFree!==undefined&&typeof input.enabled.arenaFree!=='boolean'))throw Error('Invalid switches');
+ out.enabled=Object.fromEntries(FEATURES.map(k=>[k,k==='arenaFree'?(input.enabled.arenaFree??true):input.enabled[k]]));
  // A payment gateway must be verified before any checkout can take money.
  if(out.enabled.checkout)throw Error('Live checkout is not connected');
  return out;

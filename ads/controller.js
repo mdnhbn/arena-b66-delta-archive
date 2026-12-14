@@ -2,7 +2,7 @@
 (()=>{
   const ids=['rail','middle','footer'],origin='https://arena-b66-delta-ads.vercel.app';let settings=null,operationsEnabled=true;const mounted=new Map();
   const element=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;};
-  function dispose(id){const item=mounted.get(id);if(!item)return;item.observer?.disconnect();item.frame.removeAttribute('src');item.target.replaceChildren();item.target.hidden=true;mounted.delete(id);}
+  function dispose(id){const item=mounted.get(id);if(!item)return;clearTimeout(item.timer);item.observer?.disconnect();item.frame.removeAttribute('src');item.target.replaceChildren();item.target.hidden=true;mounted.delete(id);}
   function mount(target,id){
     const previous=mounted.get(id);
     const hide=()=>{dispose(id);target.hidden=true;};
@@ -18,9 +18,9 @@
     toggle.type=close.type='button';close.setAttribute('aria-label','বিজ্ঞাপন বন্ধ করুন');
     frame.id='banner-'+id;frame.title='বিজ্ঞাপন';frame.width=width;frame.height=height;frame.style.width=width+'px';frame.style.height=height+'px';
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');frame.setAttribute('referrerpolicy','no-referrer');frame.setAttribute('allow',"autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'");toggle.setAttribute('aria-controls',frame.id);
-    controls.append(toggle,close);caption.append(label,controls);const placeholder=element('div','বিজ্ঞাপন · Ad — CyberNest','ad-placeholder');placeholder.style.cssText='display:grid;place-items:center;width:'+width+'px;height:'+height+'px;border:1px dashed currentColor;opacity:.75;font-size:13px';target.append(caption,placeholder,frame);frame.addEventListener('load',()=>{placeholder.hidden=true;});target.hidden=false;
-    const item={target,frame,variant,observer:null,visible:false,loaded:false};mounted.set(id,item);
-    const load=()=>{if(item.visible&&!frame.hidden&&!item.loaded){frame.src=origin+'/api/custom?'+new URLSearchParams({slot:id,variant});item.loaded=true;}};
+    controls.append(toggle,close);caption.append(label,controls);target.append(caption,frame);target.hidden=false;
+    const item={target,frame,variant,observer:null,visible:false,loaded:false,rotation:0,timer:null};mounted.set(id,item);
+    const rotate=()=>{if(document.visibilityState==='visible'&&item.visible&&!frame.hidden&&item.loaded){item.rotation++;frame.dataset.rotation=String(item.rotation);frame.src=origin+'/api/custom?'+new URLSearchParams({slot:id,variant,r:item.rotation});}item.timer=setTimeout(rotate,300000);};const load=()=>{if(item.visible&&!frame.hidden&&!item.loaded){frame.src=origin+'/api/custom?'+new URLSearchParams({slot:id,variant,r:0});item.loaded=true;clearTimeout(item.timer);item.timer=setTimeout(rotate,300000+(id==='middle'?20000:id==='footer'?40000:0));}};
     function expanded(value){toggle.setAttribute('aria-expanded',String(value));toggle.textContent=value?'ছোট করুন':'দেখুন';frame.hidden=!value;load();}
     toggle.addEventListener('click',()=>expanded(toggle.getAttribute('aria-expanded')!=='true'));
     close.addEventListener('click',()=>{dispose(id);try{sessionStorage.setItem('delta-ad-hidden:'+id,'1');}catch{}});
