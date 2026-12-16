@@ -58,7 +58,7 @@ function renderCategories() {
 function renderCourses() {
   const query = state.query.trim().toLocaleLowerCase();
   const filtered = state.courses.filter(c => (!state.savedOnly || window.LibraryPreferences?.isSaved(c.id)) && (!state.category || c.category === state.category || c.categories?.includes(state.category)) &&
-    [c.title, c.description, c.category, ...c.tags].join(' ').toLocaleLowerCase().includes(query));
+    [c.id, c.title, c.description, c.category, ...(c.categories||[]), ...c.tags].join(' ').toLocaleLowerCase().includes(query));
   const cards = filtered.slice(0,state.limit).map(c => {
     const a = element('a', 'course-card'); a.href = c.url;
     a.setAttribute('aria-label', 'Open ' + c.title);

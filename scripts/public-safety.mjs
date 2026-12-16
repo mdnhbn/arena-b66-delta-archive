@@ -2,7 +2,7 @@ import {lstat,readdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
 
 // Only browser assets belong in the deployment's static directory.
-const extensions=new Set(['.html','.css','.js','.json','.svg','.png','.jpg','.jpeg','.webp','.avif','.gif','.ico','.woff','.woff2','.txt']);
+const extensions=new Set(['.html','.css','.js','.json','.svg','.png','.jpg','.jpeg','.webp','.avif','.gif','.ico','.woff','.woff2','.txt','.xml']);
 const credentialPatterns=[
  /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/,
  /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b/,

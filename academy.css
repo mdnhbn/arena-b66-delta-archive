@@ -39,3 +39,22 @@
 .course-card,.category-card,.stats article{content-visibility:auto;contain-intrinsic-size:auto 160px}
 @media(max-width:760px){.account-dialog{backdrop-filter:none}}
 .vault-ad,.sponsor-slot{contain:layout style}
+
+/* CyberNest preview fixes 2026-12-16: contrast, Bengali spacing, mobile ads */
+.eyebrow,.catalog-heading .eyebrow,.continue-copy .eyebrow{letter-spacing:.04em}
+:root[data-theme="dark"] .academy-brand,:root[data-theme="dark"] .academy-brand>span{color:#eafff3}
+:root[data-theme="dark"] .academy-brand>span{background:#0b6b4f;border:1px solid #9fe8c3}
+:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] #menu-toggle,:root[data-theme="dark"] .button.primary{color:#fff}
+.search-box input,.catalog-filters input[type="search"],.filter-bar input[type="search"]{color:var(--a-ink,#102218);background:var(--a-paper,#fff)}
+.search-box input::placeholder,.catalog-filters input[type="search"]::placeholder,.filter-bar input[type="search"]::placeholder{color:#40584a;opacity:1}
+:root[data-theme="dark"] .search-box input::placeholder,:root[data-theme="dark"] .catalog-filters input[type="search"]::placeholder{color:#c8d8cd}
+#reset-search,.empty-state button,.catalog-filters button{background:#0b6b4f;color:#fff;border:1px solid #0b6b4f;font-weight:700}
+.vault-ad-caption,.sponsor-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vault-ad-actions,.sponsor-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){
+ .academy-nav{gap:14px;overflow-x:auto;max-width:58vw;padding-bottom:4px}
+ .search-wrap{width:100%;max-width:none}
+ .vault-ad-caption,.sponsor-caption{align-items:flex-start}
+ .vault-ad-actions button,.sponsor-actions button{min-height:38px;position:static}
+ #sidebar [data-page][hidden]{display:none!important}
+}

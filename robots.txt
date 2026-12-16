@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /studio
+Sitemap: https://cybernest-learn.vercel.app/sitemap.xml
