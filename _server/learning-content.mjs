@@ -13,6 +13,7 @@ export function redactSensitiveText(value){
   .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g,'[token hidden]')
   .replace(/\b(?:api[_ -]?key|access[_ -]?token|secret|password|passwd|pwd)\s*[:=]\s*[^\s,;]+/gi,'[credential hidden]')
   .replace(/(?:https?:\/\/)?(?:meet\.google\.com|zoom\.us|drive\.google\.com|docs\.google\.com|(?:www\.)?facebook\.com\/groups)\/[^\s<>"']+/gi,'[private link hidden]')
+  .replace(/\b1[A-Za-z0-9_-]{27,43}\b/g,'[private file id hidden]')
   .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[email hidden]')
   .replace(/(?:\+?880|0)1[3-9]\d{8}\b/g,'[phone hidden]');
 }

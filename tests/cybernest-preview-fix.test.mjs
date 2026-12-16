@@ -58,3 +58,10 @@ test('Burp Bounty Pro guide entry is redacted and added once',()=>{
  assert.doesNotMatch(JSON.stringify(burp),/drive\.google|docs\.google|facebook\.com\/groups|meet\.google/);
  assert.deepEqual(burp.links,[]);
 });
+
+test('bare Drive file IDs in text are redacted, player IDs preserved',()=>{
+ const [e]=normalizeArchiveEntries([{id:'x',category:'recordings',text:'record 1AbCdEfGhIjKlMnOpQrStUvWxYz_123-456 end',dailymotionVideos:[{privateId:'k1pbgmy2vBA4VbMffgq',playbackVerified:false}]}]);
+ assert.doesNotMatch(e.text,/1AbCdEfGhIjKlMnOpQrStUvWxYz/);
+ assert.match(e.text,/private file id hidden/);
+ assert.equal(e.dailymotionVideos[0].privateId,'k1pbgmy2vBA4VbMffgq');
+});
