@@ -113,3 +113,21 @@ footer p{font:13px/1.6 var(--sans);color:#a9c2b1}
 /* Hide ad iframe until creative fill is confirmed; house fallback shows on no-fill */
 .vault-ad-frame{opacity:0;visibility:hidden;pointer-events:none}
 .vault-ad-frame[data-fill="true"]{opacity:1;visibility:visible;pointer-events:auto}
+
+/* CyberNest preview fixes 2026-12-16 */
+#search{color:#102218;background:#fff}
+#search::placeholder{color:#40584a;opacity:1}
+:root[data-theme="dark"] #search{color:#f4fff8;background:#102218}
+:root[data-theme="dark"] #search::placeholder{color:#c8d8cd}
+#reset-search,#load-more-courses{background:#0b6b4f;color:#fff;border:1px solid #0b6b4f;font-weight:700;min-height:42px;padding:10px 18px;border-radius:8px}
+.eyebrow{letter-spacing:.04em}
+.vault-ad-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vault-ad-actions{display:flex;gap:8px;flex-wrap:wrap}
+:root[data-theme="dark"] .academy-brand,:root[data-theme="dark"] .academy-brand>span{color:#eafff3}
+:root[data-theme="dark"] #menu-toggle{color:#fff}
+@media(max-width:720px){
+ .search-wrap{width:100%;max-width:none}
+ #search{width:100%;min-width:0}
+ .vault-ad-caption{align-items:flex-start}
+ .vault-ad-actions button{min-height:38px;position:static}
+}
