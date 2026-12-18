@@ -92,13 +92,16 @@ function rewriteFiles(value){if(typeof value==='string')return protectedURL(valu
 // for signed-in users with an explicit course grant. Anyone without that
 // grant gets entries passed through publicArchiveValue() below.
 const PRIVATE_LINK_SOURCE='(?:https?:\\/\\/)?(?:www\\.)?(?:facebook\\.com|drive\\.google\\.com|docs\\.google\\.com|meet\\.google\\.com)(?:\\/[^\\s<>"\']*)?';
-const PRIVATE_KEYS=new Set(['sourceVideoUrl','sourceVideos','sourceVideoId','liveSource','downloadLinks','originalFileLinks','originalRecordingUrl','sourceFileUrl','backupDocumentUrl','recordingSourcePost','preservedFiles','documentUrl','noteUrl','archivedVideos','sourceMedia']);
+const PRIVATE_KEYS=new Set(['source','sourceUrl','originalPostUrl','facebookPostUrl','facebookVideoUrl','sourceVideoUrl','sourceVideos','sourceVideoId','liveSource','downloadLinks','originalFileLinks','originalRecordingUrl','sourceFileUrl','backupDocumentUrl','recordingSourcePost','preservedFiles','documentUrl','noteUrl','archivedVideos','sourceMedia']);
 export function scrubPrivateLinks(value){
  if(typeof value!=='string')return value;
  return value.replace(new RegExp(PRIVATE_LINK_SOURCE,'gi'),'[private link hidden]');
 }
 function isPrivateLinkOnly(value){
- return typeof value==='string'&&new RegExp('^\\s*'+PRIVATE_LINK_SOURCE+'\\s*$','i').test(value);
+ // Entries are redacted before this gate, so an original private URL may
+ // already be the placeholder below. Treat it as private-only too, otherwise
+ // source/links fields survive and the UI renders a bogus relative link.
+ return typeof value==='string'&&(value.trim()==='[private link hidden]'||new RegExp('^\\s*'+PRIVATE_LINK_SOURCE+'\\s*$','i').test(value));
 }
 export function publicArchiveValue(value){
  if(typeof value==='string')return scrubPrivateLinks(value);
