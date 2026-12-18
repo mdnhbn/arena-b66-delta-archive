@@ -34,7 +34,7 @@
  }
  function decorate(row,key,topic,serial,title){
   if(row.dataset.libraryReady)return;row.dataset.libraryReady='1';
-  const shell=make('article','lib-card-shell');shell.dataset.courseKey=key;row.replaceWith(shell);row.prepend(cover(topic,serial));const paid=make('span','paid-course-label','Paid course');row.querySelector('.course-info,.class-main')?.before(paid);
+  const shell=make('article','lib-card-shell');shell.dataset.courseKey=key;row.replaceWith(shell);row.prepend(cover(vault?topic:'Arena Web Security',serial));const paid=make('span','paid-course-label',vault?'Paid course':'Free course');row.querySelector('.course-info,.class-main')?.before(paid);
   const save=make('button','lib-save');save.type='button';function draw(){const on=prefs.isSaved(key);save.textContent=on?'♥':'♡';save.setAttribute('aria-pressed',String(on));save.setAttribute('aria-label',(on?'Unsave ':'Save ')+title);}draw();save.addEventListener('click',()=>{prefs.toggleSaved(key);draw();if(vault&&typeof state!=='undefined'&&state.savedOnly)renderCourses();if(!vault&&window.ArchiveSavedOnly)window.dispatchEvent(new Event('hashchange'));});
   const enroll=make('button','lib-enroll',vault?'Enrollment options':'কোর্সে ভর্তির অপশন');enroll.type='button';enroll.dataset.courseId=vault?key:'arena-b66-delta';enroll.addEventListener('click',()=>window.LearningAccount?window.LearningAccount.enroll(vault?key:'arena-b66-delta',title):dialog('enroll',title));shell.append(row,save,enroll);
  }
