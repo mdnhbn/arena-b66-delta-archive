@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cybernest-learn.vercel.app/</loc></url>
+  <url><loc>https://cybernest-learn.vercel.app/about</loc></url>
+  <url><loc>https://cybernest-learn.vercel.app/services</loc></url>
+  <url><loc>https://cybernest-learn.vercel.app/courses</loc></url>
   <url><loc>https://cybernest-learn.vercel.app/vault/</loc></url>
+  <url><loc>https://cybernest-learn.vercel.app/contact</loc></url>
   <url><loc>https://cybernest-learn.vercel.app/privacy.html</loc></url>
 </urlset>

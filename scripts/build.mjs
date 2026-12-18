@@ -7,7 +7,7 @@ const workspace=path.resolve('.'),output=path.resolve('public');
 assertRepositorySafety(workspace);
 if(path.dirname(output)!==workspace||path.basename(output)!=='public')throw Error('Unexpected build output');
 await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});
-for(const file of ['language.js','language.css','index.html','privacy.html','privacy.css','app.js','theme.js','style.css','modern.css','modern.js','learning-library.css','learning-library.js','academy.css','themes.css','account.js','checkout.js','catalog.js','admin-ui.js','admin-secret.js','admin-curriculum.js','admin-enrollments.js','admin-operations.js','admin-managed.js','admin-history.js','admin-integrations.js','admin-campaigns.js','ad-campaigns.js','admin-team.js','admin-permissions.js','activity.js','site-operations.js','admin-ui.css','robots.txt','sitemap.xml'])await copyFile(file,path.join(output,file));
+for(const file of ['language.js','language.css','index.html','about.html','services.html','courses.html','contact.html','pages.css','courses-page.js','privacy.html','privacy.css','app.js','theme.js','style.css','modern.css','modern.js','learning-library.css','learning-library.js','academy.css','themes.css','account.js','checkout.js','catalog.js','admin-ui.js','admin-secret.js','admin-curriculum.js','admin-enrollments.js','admin-operations.js','admin-managed.js','admin-history.js','admin-integrations.js','admin-campaigns.js','ad-campaigns.js','admin-team.js','admin-permissions.js','activity.js','site-operations.js','admin-ui.css','robots.txt','sitemap.xml'])await copyFile(file,path.join(output,file));
 if(existsSync('assets')){await assertSafePublicTree('assets');await cp('assets',path.join(output,'assets'),{recursive:true});}
 await copyFile('scripts/og-image.b64.txt',path.join(output,'.og.b64'));const{readFile,writeFile,unlink}=await import('node:fs/promises');await writeFile(path.join(output,'og-image.png'),Buffer.from((await readFile(path.join(output,'.og.b64'),'utf8')).replace(/\s/g,''),'base64'));await unlink(path.join(output,'.og.b64'));
 await mkdir(path.join(output,'vault'),{recursive:true});
@@ -16,7 +16,7 @@ await mkdir(path.join(output,'ads'),{recursive:true});await copyFile('ads/contro
 // Cache-bust local CSS/JS references with a content hash so browsers never
 // keep stale styles/scripts after a deploy (preview vs live mismatch).
 const {createHash}=await import('node:crypto');
-for(const rel of ['index.html','vault/index.html','privacy.html']){
+for(const rel of ['index.html','about.html','services.html','courses.html','contact.html','vault/index.html','privacy.html']){
  const file=path.join(output,rel); if(!existsSync(file))continue;
  let html=await readFile(file,'utf8');
  const refs=[...html.matchAll(/(?:href|src)="([^"]+\.(?:css|js))"/g)].map(m=>m[1]);

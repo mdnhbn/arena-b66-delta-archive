@@ -90,6 +90,22 @@
   ],
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/courses",
+      "destination": "/courses.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
       "source": "/studio",
       "destination": "/api/staff/page"
     },
@@ -112,5 +128,16 @@
       "includeFiles": "_server/archive-preview.json"
     }
   },
-  "redirects": []
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/course-library",
+      "destination": "/vault/",
+      "permanent": false
+    }
+  ]
 }
