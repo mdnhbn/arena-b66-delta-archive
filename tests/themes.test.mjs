@@ -63,3 +63,12 @@ test('vault ad iframe hidden until fill confirmed, house fallback on no-fill',()
  assert.match(controller,/cybernest-ad-fill/);
  assert.match(controller,/frame\.style\.pointerEvents='none'/);
 });
+test('banner iframe cross-origin ads host with same-origin sandbox so ad script cookie/domain checks work',()=>{
+ const controller=readFileSync(new URL('../ads/controller.js',import.meta.url),'utf8');
+ assert.match(controller,/arena-b66-delta-ads\.vercel\.app/);
+ assert.match(controller,/allow-scripts allow-same-origin allow-popups/);
+ assert.match(controller,/event\.origin!==origin/);
+ assert.match(controller,/\/api\/custom\?/);
+ const custom=readFileSync(new URL('../ads/api/custom.js',import.meta.url),'utf8');
+ assert.match(custom,/25000/);
+});

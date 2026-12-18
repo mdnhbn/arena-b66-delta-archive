@@ -55,14 +55,14 @@
 
   function applyAds(s){
     $('ads-enabled').checked=s.enabled;$('ads-display').value=String(s.defaultExpanded);
-    for(const id of ['rail','middle','footer']){const p=s.placements[id];$('ad-'+id+'-enabled').checked=p.enabled;$('ad-'+id+'-desktop').value=p.desktopCode;if(id!=='rail')$('ad-'+id+'-mobile').value=p.mobileCode;}
+    for(const id of ['rail','middle','footer']){const p=s.placements[id];$('ad-'+id+'-enabled').checked=p.enabled;$('ad-'+id+'-desktop').value=p.desktopCode;if(id!=='rail')$('ad-'+id+'-mobile').value=p.mobileCode;}for(const net of ['advertica','monetag'])for(const v of ['desktop','mobile','rail']){const i=$('ad-'+net+'-'+v);if(i)i.value=s.networkCodes?.[net]?.[v]||'';}
     $('ads-status').textContent=s.updatedAt?'প্রকাশিত · '+new Date(s.updatedAt).toLocaleString('bn-BD'):(selectedSite()==='secret'?'Secret course-এর বিজ্ঞাপন বর্তমানে বন্ধ। কোড দিয়ে চালু করে প্রকাশ করুন।':'চিহ্নিত তিন জায়গার বর্তমান ব্যানার চালু আছে।');$('publish-ads').disabled=false;
   }
   async function loadAds(){const id=++adsRequest,site=selectedSite();$('publish-ads').disabled=true;try{const value=await read('/api/admin/ads?site='+site);if(id===adsRequest&&site===selectedSite())applyAds(value);}catch{if(id===adsRequest)$('ads-status').textContent='বিজ্ঞাপনের সেটিংস পাওয়া যাচ্ছে না।';}}
   $('ads-form').addEventListener('submit',async event=>{
     event.preventDefault();const site=selectedSite();$('managed-site').disabled=true;$('publish-ads').disabled=true;$('ads-status').textContent='প্রকাশ করা হচ্ছে…';
     const placements=Object.fromEntries(['rail','middle','footer'].map(id=>[id,{enabled:$('ad-'+id+'-enabled').checked,desktopCode:$('ad-'+id+'-desktop').value,mobileCode:id==='rail'?'':$('ad-'+id+'-mobile').value}]));
-    try{const response=await fetch('/api/admin/ads?site='+site,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Delta-Admin':'1'},body:JSON.stringify({enabled:$('ads-enabled').checked,defaultExpanded:$('ads-display').value==='true',provider:'placements',format:'728x90',customCode:'',placements})});if(!response.ok)throw new Error();applyAds(await response.json());}
+    try{const response=await fetch('/api/admin/ads?site='+site,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Delta-Admin':'1'},body:JSON.stringify({enabled:$('ads-enabled').checked,defaultExpanded:$('ads-display').value==='true',provider:'rotate',format:'728x90',customCode:'',placements,networkCodes:Object.fromEntries(['advertica','monetag'].map(net=>[net,Object.fromEntries(['desktop','mobile','rail'].map(v=>[v,$('ad-'+net+'-'+v)?.value||'']))]))})});if(!response.ok)throw new Error();applyAds(await response.json());}
     catch{$('ads-status').textContent='প্রকাশ করা যায়নি। কোড ও সংযোগ পরীক্ষা করুন।';}finally{$('publish-ads').disabled=false;$('managed-site').disabled=false;}
   });
   $('member-search').addEventListener('input',renderMembers);
