@@ -136,11 +136,11 @@ html[data-theme="dark"] .home-actions .button.primary{color:#04140d}
 .home-stats .home-card p{color:var(--muted)}
 /* Ads: preview dashed sponsored card, house fallback visible if no fill */
 .sponsor-slot.placement-ad{background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;padding:18px 16px;margin:26px auto;max-width:100%;width:100%;box-sizing:border-box}
-.placement-ad .sponsor-caption{max-width:none;justify-content:center;position:relative;font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700}
+.placement-ad .sponsor-caption{max-width:none;justify-content:center;position:relative;padding:0 150px;box-sizing:border-box;min-height:34px;align-items:center;font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700}
 .placement-ad .ad-controls{position:absolute;right:0;top:-4px}
 .placement-ad .ad-toggle{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
 .ad-frame-wrap{position:relative;display:grid;place-items:center;min-height:90px;margin-top:10px}
-.ad-house{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);pointer-events:none;padding:8px}
+.ad-house{position:absolute;inset:0;text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);pointer-events:auto;padding:8px}
 .ad-house strong{color:var(--text);font-size:22px}
 .ad-house span{font-size:15px}
 .placement-ad .ad-banner{position:relative;z-index:1;background:transparent;border:0;max-width:100%}
@@ -161,3 +161,5 @@ html[data-theme="dark"] .home-actions .button.primary{background:#22c38e;color:#
 /* Hide ad iframe until creative fill is confirmed; house fallback shows on no-fill */
 .placement-ad .ad-banner{opacity:0;visibility:hidden;pointer-events:none}
 .placement-ad .ad-banner[data-fill="true"]{opacity:1;visibility:visible;pointer-events:auto}
+
+@media(max-width:640px){.placement-ad .sponsor-caption{justify-content:flex-start;padding:0 150px 0 0;text-align:left}}
