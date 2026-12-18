@@ -20,7 +20,7 @@ test('themes.css linked last, copied by build, homepage sections present',()=>{
  assert.ok(html.indexOf('themes.css')>html.indexOf('language.css'));
  assert.ok(build.includes("'themes.css'"));
  const catalog=readFileSync(new URL('../catalog.js',import.meta.url),'utf8');
- for(const id of ['about-home','services-home','courses-home','home-hero','continue-card']) assert.ok(catalog.includes(id),id);
+ for(const id of ['explore-pages','home-hero','continue-card']) assert.ok(catalog.includes(id),id);
  assert.match(css,/\.home-hero\{/);
 });
 test('button contrast, vault house fallback and cache-busting present',()=>{
