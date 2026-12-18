@@ -40,3 +40,12 @@ test('both libraries hide enrollment controls for accessible courses and restore
   assert.equal(buttons[0].hidden,false);assert.equal(buttons[1].hidden,true);
  }
 });
+
+test('Arena free classes link directly to Watch video while vault paid courses keep enrollment',()=>{
+ for(const file of ['learning-library.js','vault/learning-library.js']){
+  const code=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  assert.match(code,/lib-watch','▶ Watch video'/);
+  assert.match(code,/if\(vault\)\{action=make\('button','lib-enroll','Enrollment options'\)/);
+  assert.doesNotMatch(code,/কোর্সে ভর্তির অপশন/);
+ }
+});
