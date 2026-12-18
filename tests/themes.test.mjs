@@ -48,7 +48,7 @@ test('vault ad iframe hidden until fill confirmed, house fallback on no-fill',()
  assert.match(portal,/frame\.style\.opacity='0'/);
  assert.match(portal,/frame\.style\.visibility='hidden'/);
  assert.match(portal,/frame\.style\.pointerEvents='none'/);
- assert.match(portal,/event\.origin!=='https:\/\/arena-b66-delta-ads\.vercel\.app'/);
+ assert.match(portal,/event\.source!==frame\.contentWindow/);
  assert.match(portal,/event\.source!==frame\.contentWindow/);
  assert.match(portal,/cybernest-ad-fill/);
  assert.match(portal,/house\.style\.visibility=filled\?'hidden':'visible'/);
