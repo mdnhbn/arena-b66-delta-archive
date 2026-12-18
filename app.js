@@ -9,9 +9,9 @@ function classDateLabel(e,year=true){const d=e.classDate||e.date,label=date(d,ye
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=text;if(cls)e.className=cls;return e;}
 function append(parent,...children){parent.append(...children.filter(Boolean));return parent;}
 function internal(href,text,cls){const a=node('a',text,cls);a.href=href;return a;}
-function safeURL(value){if(typeof value!=='string'||!value.trim())return null;try{const u=new URL(value,location.origin);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null;}catch{return null;}}
+function safeURL(value){if(typeof value!=='string'||!value.trim()||value.trim().startsWith('['))return null;try{const u=new URL(value,location.origin);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return null;const host=u.hostname.toLowerCase();const privateHost=host==='facebook.com'||host.endsWith('.facebook.com')||host==='fb.watch'||host==='drive.google.com'||host==='docs.google.com'||host==='meet.google.com';if(privateHost&&archive?.access?.privateLinks!==true)return null;return u.href;}catch{return null;}}
 function safeDocumentURL(value){const u=safeURL(value);if(!u)return null;const url=new URL(u);return url.origin===location.origin&&(/\.pdf$/i.test(url.pathname)||(url.pathname==='/api/learning-file'&&/\.pdf$/i.test(url.searchParams.get('key')||'')))?url.href:null;}
-function external(url,text,cls='resource-link'){const u=safeURL(url);if(!u)return node('span','লিংক যোগ করার অপেক্ষায়','muted');const a=node('a',text,cls);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function external(url,text,cls='resource-link'){const u=safeURL(url);if(!u)return document.createDocumentFragment();const a=node('a',text,cls);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function button(text,handler,cls='button'){const b=node('button',text,cls);b.type='button';b.onclick=handler;return b;}
 function isNoteResource(e){return !!e.noteText||((e.resourceKinds||[]).includes('notes')&&!!(e.documentUrl||e.text));}
 function isToolResource(e){return e.category==='tools'||(e.resourceKinds||[]).includes('tools');}
