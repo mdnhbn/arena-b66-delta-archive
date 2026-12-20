@@ -34,9 +34,9 @@
  }
  function decorate(row,key,topic,serial,title){
   if(row.dataset.libraryReady)return;row.dataset.libraryReady='1';
-  const shell=make('article','lib-card-shell');shell.dataset.courseKey=key;row.replaceWith(shell);row.prepend(cover(vault?topic:'Arena Web Security',serial));const paid=make('span','paid-course-label',vault?'Paid course':'Free course');row.querySelector('.course-info,.class-main')?.before(paid);
+  const shell=make('article','lib-card-shell');shell.dataset.courseKey=key;row.replaceWith(shell);row.prepend(cover(vault?topic:'Arena Web Security',serial));const free=!vault||key==='arena-b66-delta',paid=make('span','paid-course-label',free?'Free course':'Paid course');row.querySelector('.course-info,.class-main')?.before(paid);
   const save=make('button','lib-save');save.type='button';function draw(){const on=prefs.isSaved(key);save.textContent=on?'♥':'♡';save.setAttribute('aria-pressed',String(on));save.setAttribute('aria-label',(on?'Unsave ':'Save ')+title);}draw();save.addEventListener('click',()=>{prefs.toggleSaved(key);draw();if(vault&&typeof state!=='undefined'&&state.savedOnly)renderCourses();if(!vault&&window.ArchiveSavedOnly)window.dispatchEvent(new Event('hashchange'));});
-  let action;if(vault){action=make('button','lib-enroll','Enrollment options');action.type='button';action.dataset.courseId=key;action.addEventListener('click',()=>window.LearningAccount?window.LearningAccount.enroll(key,title):dialog('enroll',title));}else{action=make('a','lib-enroll lib-watch','▶ Watch video');action.href=row.getAttribute('href')||('#class/'+key);action.setAttribute('aria-label','Watch video: '+title);}shell.append(row,save,action);
+  let action;if(vault&&!free){action=make('button','lib-enroll','Enrollment options');action.type='button';action.dataset.courseId=key;action.addEventListener('click',()=>window.LearningAccount?window.LearningAccount.enroll(key,title):dialog('enroll',title));}else{const ready=vault||row.dataset.hasVideo!=='0';action=make('a','lib-enroll lib-watch',ready?'▶ Watch video':'Recording pending');action.href=row.getAttribute('href')||('#class/'+key);action.setAttribute('aria-label',(ready?'Watch video: ':'Recording pending: ')+title);}shell.append(row,save,action);
  }
  function refresh(){
   scheduled=false;observer?.disconnect();
