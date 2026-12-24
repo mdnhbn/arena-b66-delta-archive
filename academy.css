@@ -58,3 +58,7 @@
  .vault-ad-actions button,.sponsor-actions button{min-height:38px;position:static}
  #sidebar [data-page][hidden]{display:none!important}
 }
+
+/* Arena official-logo course cover (2026-12-24) */
+.catalog-cover-arena{padding:0;background:#0b1e3a}
+.catalog-cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
