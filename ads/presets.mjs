@@ -10,7 +10,7 @@ export function presetCode(slot,variant){const key=BANNER_ZONES[slot==='rail'?'r
 // each dashboard and sets these env vars in Vercel (never popunder/push/vignette).
 // Until a network's code is set, that turn falls back to the Adsterra preset so
 // the slot never shows blank; response reports the network actually served.
-export const ROTATION_NETWORKS=Object.freeze(['advertica','monetag','adsterra']);
+export const ROTATION_NETWORKS=Object.freeze(['adsterra','advertica','monetag']);
 const NETWORK_CODES={
   advertica:{desktop:env.ADVERTICA_CODE_728||'',mobile:env.ADVERTICA_CODE_320||'',rail:env.ADVERTICA_CODE_160||''},
   monetag:{desktop:env.MONETAG_CODE_728||'',mobile:env.MONETAG_CODE_320||'',rail:env.MONETAG_CODE_160||''},

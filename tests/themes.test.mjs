@@ -70,5 +70,5 @@ test('banner iframe cross-origin ads host with same-origin sandbox so ad script 
  assert.match(controller,/event\.origin!==origin/);
  assert.match(controller,/\/api\/custom\?/);
  const custom=readFileSync(new URL('../ads/api/custom.js',import.meta.url),'utf8');
- assert.match(custom,/25000/);
+ assert.match(custom,/8000/);assert.doesNotMatch(custom,/25000/);
 });
