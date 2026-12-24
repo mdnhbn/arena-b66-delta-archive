@@ -33,7 +33,7 @@ test('courses page renders catalog, arena free and others paid preserved',()=>{
  assert.match(html,/id="courses-root"/);assert.match(html,/courses-page\.js/);
  assert.match(catalog,/render\(mode='home'\)/);assert.match(catalog,/renderCourses/);
  assert.match(catalog,/arena\?'Free course'/);assert.match(catalog,/'Paid course'/);
- assert.match(catalog,/ARENA WEB SECURITY/);assert.match(catalog,/Start free/);
+ assert.match(catalog,/arena-web-security-cover\.png/);assert.match(catalog,/Arena Web Security — CEHF Batch 66 Delta, free course/);assert.match(catalog,/Start free/);
  assert.match(html,/Arena Web Security is free for everyone/);
  assert.match(html,/other courses remain paid/);
 });
